@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+    <meta name="description" content="this is a password strength checkeer website">
+    <title>Password Strength Checker</title>
+ </head>   
+ <body>
+    <h2>Password Strength Checker</h2>
+    <form>
+        <label>Enter your password:</label>
+        <input type="password" id="password">
+        <button type="button" onclick="checkPasswordstrength()">Check</button>
+    </form>
+<details>
+    <summary>Tips for strong password</summary>
+    Use numbers, symbols, and uppercase letters to make your password stronger and more secure.
+</details>
+<p id="result"></p>
+<small>Don't share your passwords with anyone to mentain security </small>
+<p>for a Stronger password Try adding symbols like <kbd>!</kbd> <kbd>@</kbd> <kbd>#</kbd></p>
+<script>
+    function checkPasswordstrength() {
+
+        let password = document.getElementById("password").value;
+        let strength = 0;
+        if (password.length >= 8) {
+            strength++;
+        }
+        if (/[A-Z]/.test(password)) {
+            strength++;
+        }
+        if (/[0-9]/.test(password)) {
+            strength++;
+        }
+        if (/[!@#$%^&*]/.test(password)) {
+            strength++;
+        }
+        let result = "";
+
+        if (strength <= 1) {
+            result = "Weak password";
+        } else if (strength == 2 || strength == 3) {
+            result = "Medium password";
+        } else {
+            result = "Strong password";
+        }
+        document.getElementById("result").innerHTML =
+            "Password strength: <mark>" + result + "</mark>";
+                }
+            </script>
+ </body>
+</html>
